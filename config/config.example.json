@@ -1,0 +1,27 @@
+{
+  "device_id": "demo-device-001",
+  "database_path": "/var/lib/telemetry-demo/telemetry-demo.db",
+  "interval_seconds": 1,
+  "iterations": 1,
+  "publish_queue_limit": 32,
+  "health_enabled": true,
+  "health_port": 8080,
+  "publisher_type": "http",
+  "publisher_path": "/var/lib/telemetry-demo/metrics.jsonl",
+  "publisher_url": "https://api.example.invalid/v1/metrics",
+  "publisher_dry_run": true,
+  "sensors": [
+    {
+      "name": "ambient_temperature",
+      "type": "simulated",
+      "offset": 2.0
+    },
+    {
+      "name": "cpu_temperature",
+      "type": "cpu_temp",
+      "path": "/sys/class/thermal/thermal_zone0/temp",
+      "scale": 0.001,
+      "offset": 0.0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Demo embedded telemetry agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/telemetry-demo --config /etc/telemetry-demo/config.json
+User=telemetry-demo
+Group=telemetry-demo
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/telemetry-demo /tmp
+
+[Install]
+WantedBy=multi-user.target
